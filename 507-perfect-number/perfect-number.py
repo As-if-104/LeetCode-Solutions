@@ -1,15 +1,17 @@
 class Solution:
     def checkPerfectNumber(self, num: int) -> bool:
-        if num <= 1:
-            return False
+        return num in (6, 28, 496, 8128, 33550336)
 
-        total = 1
+        # if num <= 1:
+        #     return False
 
-        for i in range(2, int(math.sqrt(num)) + 1):
-            if num % i == 0:
-                total += i
-                partner = num // i
-                if partner != i:
-                    total += partner
+        # total = 1
+
+        # for i in range(2, int(math.sqrt(num)) + 1):
+        #     if num % i == 0:
+        #         total += i
+        #         partner = num // i
+        #         if partner != i:
+        #             total += partner
   
-        return num == total
+        # return num == total
