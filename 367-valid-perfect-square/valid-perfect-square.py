@@ -1,17 +1,16 @@
 class Solution:
     def isPerfectSquare(self, num: int) -> bool:
-        left = 1
-        right = num
+        low, high = 1, num 
 
-        while left <= right:
-            mid = left + (right-left) // 2
-            sqr = mid*mid
+        while low <= high:
+            mid = (low + high) // 2
+            square = mid * mid
 
-            if sqr == num:
+            if square == num:
                 return True
-            if sqr > num:
-                right = mid - 1
+            elif square > num:
+                high = mid - 1
             else:
-                left = mid + 1
+                low = mid + 1
         
         return False
