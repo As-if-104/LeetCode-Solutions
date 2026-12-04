@@ -1,56 +1,54 @@
-# Union-find template
 class UnionFind:
     def __init__(self, n: int):
-        self.parent = list(range(n))
-        self.size = [1] * n
-        self.n = n
-        # Current number of connected components
-        self.setCount = n
-
-    def findset(self, x: int) -> int:
-        if self.parent[x] == x:
+        self. n = n
+        self.par = [i for i in range(n)]
+        self.rank = [0] * n
+    
+    def find(self, x: int) -> int:
+        if x == self.par[x]:
             return x
-        self.parent[x] = self.findset(self.parent[x])
-        return self.parent[x]
+        self.par[x] = self.find(self.par[x])
+        return self.par[x]
+    
+    def unionByRank(self, a: int, b: int) -> None:
+        parA = self.find(a)
+        parB = self.find(b)
 
-    def unite(self, x: int, y: int) -> bool:
-        x, y = self.findset(x), self.findset(y)
-        if x == y:
-            return False
-        if self.size[x] < self.size[y]:
-            x, y = y, x
-        self.parent[y] = x
-        self.size[x] += self.size[y]
-        self.setCount -= 1
-        return True
-
-    def connected(self, x: int, y: int) -> bool:
-        x, y = self.findset(x), self.findset(y)
-        return x == y
-
+        if parA == parB:
+            return
+        
+        if self.rank[parA] == self.rank[parB]:
+            self.par[parB] = parA
+            self.rank[parA] += 1
+        elif self.rank[parA] > self.rank[parB]:
+            self.par[parB] = parA
+        else:
+            self.par[parA] = parB
 
 class Solution:
-    def friendRequests(
-        self, n: int, restrictions: List[List[int]], requests: List[List[int]]
-    ) -> List[bool]:
+    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:
         uf = UnionFind(n)
-        ans = list()
+        result = []
 
-        for req in requests:
-            x, y = uf.findset(req[0]), uf.findset(req[1])
-            if x != y:
-                check = True
-                for res in restrictions:
-                    u, v = uf.findset(res[0]), uf.findset(res[1])
-                    if (x == u and y == v) or (x == v and y == u):
-                        check = False
-                        break
-                if check:
-                    ans.append(True)
-                    uf.unite(x, y)
-                else:
-                    ans.append(False)
+        for u, v in requests:
+            ru, rv = uf.find(u), uf.find(v)
+
+            if ru == rv:
+                result.append(True)
+                continue
+            
+            canMerge = True
+            for x, y in restrictions:
+                rx, ry = uf.find(x), uf.find(y)
+
+                if (ru == rx and rv == ry) or (ru == ry and rv == rx):
+                    canMerge = False
+                    break
+            
+            if canMerge:
+                uf.unionByRank(ru, rv)
+                result.append(True)
             else:
-                ans.append(True)
-
-        return ans
+                result.append(False)
+        
+        return result
