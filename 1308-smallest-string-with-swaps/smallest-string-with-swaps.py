@@ -1,35 +1,47 @@
-class DSU:
+class UnionFind:
     def __init__(self, n: int):
-        self.parent = list(range(n))
+        self.n = n
+        self.parent = [i for i in range(n)]
         self.rank = [0] * n
 
     def find(self, x: int) -> int:
-        parent = self.parent
-        while parent[x] != x:
-            parent[x] = x = parent[parent[x]]
-        return x
+        if x == self.parent[x]:
+            return x
+        self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
 
-    def union(self, x: int, y: int) -> None:
-        x, y = self.find(x), self.find(y)
-        if x == y:
+    def unionByRank(self, x: int, y: int) -> None:
+        parX, parY = self.find(x), self.find(y)
+
+        if parX == parY:
             return
-        if self.rank[x] < self.rank[y]:
-            x, y = y, x
-        self.parent[y] = x  # lower tree goes under the higher one
-        if self.rank[x] == self.rank[y]:
-            self.rank[x] += 1
 
+        if self.rank[parX] == self.rank[parY]:
+            self.parent[parY] = parX
+            self.rank[parX] += 1
+        elif self.rank[parX] > self.rank[parY]:
+            self.parent[parY] = parX
+        else:
+            self.parent[parX] = parY
 
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
-        dsu = DSU(len(s))
-        for x, y in pairs:
-            dsu.union(x, y)
+        n = len(s)
+        uf = UnionFind(n)
 
-        root = list(map(dsu.find, range(len(s))))  # root[i]: the root of i's group
-        letters = defaultdict(list)  # letters[root]: the letters of its group
-        for r, ch in zip(root, s):
-            letters[r].append(ch)
-        for chars in letters.values():
-            chars.sort(reverse=True)  # the smallest letter ends on top
-        return ''.join(letters[r].pop() for r in root)
+        for a, b in pairs:
+            uf.unionByRank(a, b)
+        
+        groups = defaultdict(list)
+        for i in range(n):
+            root = uf.find(i)
+            groups[root].append(i)
+        
+        res = list(s)
+        for indices in groups.values():
+            chars = sorted(s[i] for i in indices)   # sorted characters
+            indices.sort()                           # sorted positions
+            for pos, ch in zip(indices, chars):
+                res[pos] = ch
+
+        return "".join(res)
