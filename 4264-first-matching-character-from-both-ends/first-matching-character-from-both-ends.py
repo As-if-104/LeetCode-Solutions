@@ -3,7 +3,7 @@ class Solution:
         n = len(s)
         result = []
 
-        for i in range(n // 2 + 1):
+        for i in range(n):
             if s[i] == s[n - i - 1]:
                 result.append(i)
         
