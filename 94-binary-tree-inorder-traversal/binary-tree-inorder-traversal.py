@@ -6,19 +6,37 @@
 #         self.right = right
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
-        result = []
+        # result = []
 
-        def dfs(node):
-            if not node:
-                return []
+        # def dfs(node):
+        #     if not node:
+        #         return []
             
-            dfs(node.left)
-            result.append(node.val)
-            dfs(node.right)
+        #     dfs(node.left)
+        #     result.append(node.val)
+        #     dfs(node.right)
 
-        dfs(root)
+        # dfs(root)
+        
+        # return result
+
+        result = []
+        stack = []
+        node = root
+
+        while node or stack:
+            while node:
+                stack.append(node)
+                node = node.left
+            
+            node = stack.pop()
+            result.append(node.val)
+            node = node.right
         
         return result
+
+
+        
         
 
         
