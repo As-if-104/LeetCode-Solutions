@@ -13,5 +13,5 @@ class Solution:
                             count += 1
                 
                 result[r][c] = total // count
-        
+
         return result
