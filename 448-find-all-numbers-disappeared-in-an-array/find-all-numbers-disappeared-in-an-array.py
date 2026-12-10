@@ -10,15 +10,35 @@ class Solution:
         
         # return result
 
-        n = len(nums)
-        i = 0
+        # Time Complexity -- O(n)
+        # Space Complexity -- O(n)
 
-        while i < n:
-            correct = nums[i] - 1
+        # n = len(nums)
+        # i = 0
 
-            if nums[i] != nums[correct]:
-                nums[i], nums[correct] = nums[correct], nums[i]
-            else:
-                i += 1
+        # while i < n:
+        #     correct = nums[i] - 1
+
+        #     if nums[i] != nums[correct]:
+        #         nums[i], nums[correct] = nums[correct], nums[i]
+        #     else:
+        #         i += 1
         
-        return [i + 1 for i in range(n) if nums[i] != i + 1]
+        # return [i + 1 for i in range(n) if nums[i] != i + 1]
+
+        # Time Complexity: O(n)
+        # Space Complexity: O(1)
+
+        n = len(nums)
+
+        for i in range(n):
+            idx = abs(nums[i]) - 1
+            if nums[idx] > 0:
+                nums[idx] = -nums[idx]
+        
+        result = []
+        for i in range(n):
+            if nums[i] > 0:
+                result.append(i + 1)
+        
+        return result
