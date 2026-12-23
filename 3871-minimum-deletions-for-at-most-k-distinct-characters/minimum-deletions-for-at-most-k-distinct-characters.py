@@ -1,4 +1,23 @@
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
-        cnt = sorted(Counter(s).values(), reverse=True)
-        return len(s) - sum(cnt[:k])
+        counter = {}
+
+        for ch in s:
+            if ch in counter:
+                counter[ch] += 1
+            else:
+                counter[ch] = 1
+        
+        freq = sorted(counter.values())
+
+        extra = max(0, len(freq) - k)
+
+        total = 0
+
+        for i in range(extra):
+            total += freq[i]
+        
+        return total
+
+
+
