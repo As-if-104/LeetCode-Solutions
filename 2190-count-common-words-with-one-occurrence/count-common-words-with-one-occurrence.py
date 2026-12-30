@@ -17,7 +17,7 @@ class Solution:
                 count_words2[ch] += 1
         
         for ch in words1:
-            if ch in words2:
+            if ch in count_words2:
                 if count_words1[ch] == 1 and count_words2[ch] == 1:
                     result.append(ch)
         
